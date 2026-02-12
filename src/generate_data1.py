@@ -4,12 +4,11 @@ import random
 from datetime import datetime, timedelta
 import os
 
-
 def main():
 
-    print("🧪 Creating synthetic dataset...")
+    print("Creating synthetic dataset...")
 
-    # Schema
+    
     columns = [
         "transaction_id",
         "customer_id",
@@ -20,13 +19,11 @@ def main():
         "unit_price",
         "payment_method"
     ]
-
-    # Domain Lists
+    
     countries = ["Turkey", "Germany", "UK", "USA", "Netherlands"]
     categories = ["Electronics", "Clothing", "Home", "Beauty", "Books"]
     payments = ["Credit Card", "Debit Card", "Paypal", "Bank Transfer"]
 
-    # Config
     num_rows = 1000
     data = []
 
@@ -59,10 +56,10 @@ def main():
             payment_method
         ])
 
-    # DataFrame
+    
     df = pd.DataFrame(data, columns=columns)
 
-    # Export
+    
     os.makedirs("data/raw", exist_ok=True)
     df.to_excel("data/raw/raw_transactions.xlsx", index=False)
 

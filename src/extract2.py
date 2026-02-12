@@ -4,22 +4,13 @@ from pathlib import Path
 
 
 def extract_data(file_path: str) -> pd.DataFrame:
-    """
-    Extract raw data from Excel file.
-
-    Parameters:
-        file_path (str): Path to raw Excel file
-
-    Returns:
-        pd.DataFrame: Extracted raw dataframe
-    """
-
+   
     path = Path(file_path)
 
     if not path.exists():
         raise FileNotFoundError(f"❌ File not found: {file_path}")
 
-    print(f"📥 Extracting data from: {file_path}")
+    print(f"Extracting data from: {file_path}")
 
     df = pd.read_excel(path)
 

@@ -11,23 +11,16 @@ def validate_data(df: pd.DataFrame) -> None:
     Raises ValueError if data quality issues are found.
     """
 
-    print("🧪 Starting data validation...")
+    print("Starting data validation...")
 
-    # ---------------------------
-    # 1️⃣ Null Check
-    # ---------------------------
+    
     if df.isnull().sum().any():
         raise ValueError("❌ Null values detected in dataset")
 
-    # ---------------------------
-    # 2️⃣ Unique transaction_id
-    # ---------------------------
+
     if df["transaction_id"].duplicated().any():
         raise ValueError("❌ Duplicate transaction_id found")
 
-    # ---------------------------
-    # 3️⃣ Positive Values Check
-    # ---------------------------
     if (df["quantity"] <= 0).any():
         raise ValueError("❌ Invalid quantity detected")
 
@@ -40,14 +33,10 @@ def validate_data(df: pd.DataFrame) -> None:
     print("✅ Data validation passed successfully")
 
 
-# test run
+
 if __name__ == "__main__":
     import pandas as pd
-    #from transform import transform_data
     from transform3 import transform_data
-
-
-
 
     df = pd.read_excel("data/raw/raw_transactions.xlsx")
     df = transform_data(df)
@@ -55,4 +44,4 @@ if __name__ == "__main__":
     validate_data(df)
 
 def main():
-    validate_data()   # sende fonksiyon adı neyse
+    validate_data()   
