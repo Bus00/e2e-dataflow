@@ -1,0 +1,9 @@
+
+paths:
+  raw_data: data/raw/raw_transactions.xlsx
+  db_path: data/db/project.db
+  reports_dir: reports
+
+tables:
+  raw_table: raw_transactions
+  analytics_table: analytics_sales
